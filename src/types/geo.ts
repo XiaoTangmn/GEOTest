@@ -1,5 +1,5 @@
 export type NavKey = 'overview' | 'keywords' | 'citations' | 'engines'
-export type DateRange = '7d' | '30d' | '90d'
+export type DateRange = '7d' | '30d' | '90d' | 'custom'
 export type EngineName = '豆包' | 'DeepSeek' | '文心一言' | '通义千问' | 'Kimi' | 'ChatGPT'
 
 export interface MetricItem {

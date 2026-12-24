@@ -11,8 +11,20 @@ import type {
   KeywordQuery,
   OverviewResponse,
 } from '../types/geo'
+import type {
+  CreateMonitorTaskPayload,
+  CreateMonitorTaskResponse,
+  DashboardFilter,
+  DashboardResponse,
+} from '../types/m1'
 
 export const geoApi = {
+  getDashboard: (filter: DashboardFilter) =>
+    apiGet<DashboardResponse>('/geo/dashboard', { params: filter }),
+
+  createMonitorTask: (payload: CreateMonitorTaskPayload) =>
+    apiPost<CreateMonitorTaskResponse>('/geo/monitor-tasks', payload),
+
   getOverview: (range: DateRange) =>
     apiGet<OverviewResponse>('/geo/overview', { params: { range } }),
 

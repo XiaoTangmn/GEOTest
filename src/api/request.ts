@@ -6,6 +6,15 @@ export interface ApiResponse<T> {
   data: T
 }
 
+export class ApiError extends Error {
+  code: number
+  constructor(code: number, message: string) {
+    super(message)
+    this.name = 'ApiError'
+    this.code = code
+  }
+}
+
 const http = axios.create({
   baseURL: '/api',
   timeout: 10000,
@@ -17,7 +26,7 @@ http.interceptors.response.use(
     const payload = response.data as ApiResponse<unknown>
     if (payload && typeof payload === 'object' && 'code' in payload) {
       if (payload.code !== 0) {
-        return Promise.reject(new Error(payload.message || '请求失败'))
+        return Promise.reject(new ApiError(payload.code, payload.message || '请求失败'))
       }
       return payload.data
     }
