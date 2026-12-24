@@ -21,7 +21,7 @@ import type {
 const { Random } = Mock
 
 const KEYWORD_POOL = [
-  'AI 搜索优化怎么做',
+  'AI 搜索优化怎么做eee',
   '生成式引擎优化方案',
   'GEO 和 SEO 的区别',
   '大模型问答品牌推荐',
